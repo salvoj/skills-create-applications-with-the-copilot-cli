@@ -1,62 +1,78 @@
-#!/usr/bin/env node
-
 /**
- * Node.js CLI Calculator
+ * Node.js CLI Calculator Module
  * 
  * Supports the following basic arithmetic operations:
  * - Addition (+)
  * - Subtraction (-)
  * - Multiplication (*)
  * - Division (/)
- * 
- * Usage: node calculator.js <number1> <operator> <number2>
- * Example: node calculator.js 10 + 5
  */
 
-const args = process.argv.slice(2);
-
-if (args.length !== 3) {
-  console.error('Usage: calculator <number1> <operator> <number2>');
-  console.error('Operators: +, -, *, /');
-  process.exit(1);
+/**
+ * Adds two numbers
+ * @param {number} a - First number
+ * @param {number} b - Second number
+ * @returns {number} Sum of a and b
+ */
+function add(a, b) {
+  return a + b;
 }
 
-const num1 = parseFloat(args[0]);
-const operator = args[1];
-const num2 = parseFloat(args[2]);
-
-if (isNaN(num1) || isNaN(num2)) {
-  console.error('Error: Both arguments must be valid numbers');
-  process.exit(1);
+/**
+ * Subtracts two numbers
+ * @param {number} a - First number
+ * @param {number} b - Second number
+ * @returns {number} Difference of a and b
+ */
+function subtract(a, b) {
+  return a - b;
 }
 
-let result;
-
-switch (operator) {
-  case '+':
-    // Addition operation
-    result = num1 + num2;
-    break;
-  case '-':
-    // Subtraction operation
-    result = num1 - num2;
-    break;
-  case '*':
-    // Multiplication operation
-    result = num1 * num2;
-    break;
-  case '/':
-    // Division operation
-    if (num2 === 0) {
-      console.error('Error: Cannot divide by zero');
-      process.exit(1);
-    }
-    result = num1 / num2;
-    break;
-  default:
-    console.error(`Error: Invalid operator '${operator}'`);
-    console.error('Supported operators: +, -, *, /');
-    process.exit(1);
+/**
+ * Multiplies two numbers
+ * @param {number} a - First number
+ * @param {number} b - Second number
+ * @returns {number} Product of a and b
+ */
+function multiply(a, b) {
+  return a * b;
 }
 
-console.log(`${num1} ${operator} ${num2} = ${result}`);
+/**
+ * Divides two numbers
+ * @param {number} a - First number (dividend)
+ * @param {number} b - Second number (divisor)
+ * @returns {number} Quotient of a and b
+ * @throws {Error} If b is zero
+ */
+function divide(a, b) {
+  if (b === 0) {
+    throw new Error('Cannot divide by zero');
+  }
+  return a / b;
+}
+
+/**
+ * Performs a calculation based on the operator
+ * @param {number} num1 - First number
+ * @param {string} operator - Operator (+, -, *, /)
+ * @param {number} num2 - Second number
+ * @returns {number} Result of the operation
+ * @throws {Error} If operator is invalid or division by zero
+ */
+function calculate(num1, operator, num2) {
+  switch (operator) {
+    case '+':
+      return add(num1, num2);
+    case '-':
+      return subtract(num1, num2);
+    case '*':
+      return multiply(num1, num2);
+    case '/':
+      return divide(num1, num2);
+    default:
+      throw new Error(`Invalid operator '${operator}'. Supported operators: +, -, *, /`);
+  }
+}
+
+module.exports = { add, subtract, multiply, divide, calculate };
