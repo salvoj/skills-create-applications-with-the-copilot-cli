@@ -6,6 +6,9 @@
  * - Subtraction (-)
  * - Multiplication (*)
  * - Division (/)
+ * - Modulo (%)
+ * - Power (**)
+ * - Square Root (√)
  */
 
 /**
@@ -53,6 +56,43 @@ function divide(a, b) {
 }
 
 /**
+ * Returns the remainder of a divided by b
+ * @param {number} a - Dividend
+ * @param {number} b - Divisor
+ * @returns {number} Remainder of a divided by b
+ * @throws {Error} If b is zero
+ */
+function modulo(a, b) {
+  if (b === 0) {
+    throw new Error('Cannot perform modulo with zero');
+  }
+  return a % b;
+}
+
+/**
+ * Returns base raised to the exponent
+ * @param {number} base - Base number
+ * @param {number} exponent - Exponent
+ * @returns {number} Base raised to the exponent
+ */
+function power(base, exponent) {
+  return Math.pow(base, exponent);
+}
+
+/**
+ * Returns the square root of n
+ * @param {number} n - Number to find square root of
+ * @returns {number} Square root of n
+ * @throws {Error} If n is negative
+ */
+function squareRoot(n) {
+  if (n < 0) {
+    throw new Error('Cannot calculate square root of a negative number');
+  }
+  return Math.sqrt(n);
+}
+
+/**
  * Performs a calculation based on the operator
  * @param {number} num1 - First number
  * @param {string} operator - Operator (+, -, *, /)
@@ -75,4 +115,4 @@ function calculate(num1, operator, num2) {
   }
 }
 
-module.exports = { add, subtract, multiply, divide, calculate };
+module.exports = { add, subtract, multiply, divide, modulo, power, squareRoot, calculate };
